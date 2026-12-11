@@ -1,5 +1,4 @@
-// @ts-ignore
-import { useId } from 'react';
+import * as React from 'react';
 import { ID } from '../components/ItemContext';
 
 const DEFAULT = 0;
@@ -18,7 +17,12 @@ export function resetGlobalCounterId(): void {
 
 type IDGenerator = () => ID;
 
-export const useNextId: IDGenerator = useId || useGlobalCounterId;
+// Keep the optional React 18 hook lookup on the module object for earlier React versions.
+function getUseId(react: { useId?: IDGenerator }): IDGenerator | undefined {
+    return react.useId;
+}
+
+export const useNextId: IDGenerator = getUseId(React) || useGlobalCounterId;
 
 // HTML5 ids allow all unicode characters, except for ASCII whitespaces
 // https://infra.spec.whatwg.org/#ascii-whitespace
