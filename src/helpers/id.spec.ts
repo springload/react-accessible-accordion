@@ -1,10 +1,18 @@
+import * as React from 'react';
 import {
     assertValidHtmlId,
     useGlobalCounterId,
     resetGlobalCounterId,
+    useNextId,
 } from './id';
 
 describe('UUID helper', () => {
+    describe('useNextId', () => {
+        it('uses the React ID hook if available or the global counter', () => {
+            expect(useNextId).toBe(React.useId || useGlobalCounterId);
+        });
+    });
+
     describe('useGlobalCounterId', () => {
         it('generates incremental ids', () => {
             expect(useGlobalCounterId()).toBe('raa-0');
